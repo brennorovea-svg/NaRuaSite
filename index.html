@@ -120,6 +120,7 @@
 
   .tag-exclusivo{align-self:flex-start;font-family:'Poppins',sans-serif;font-weight:800;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--orange);border:2px solid var(--ink);border-radius:999px;padding:2px 9px;}
   .prato.exclusivo{box-shadow:5px 5px 0 var(--orange);border-color:var(--orange);}
+  .secao.destaque .prato{box-shadow:5px 5px 0 var(--orange);border-color:var(--orange);}
   .selo{position:absolute;top:10px;left:10px;font-family:'Poppins',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;}
   .selo-esgotado{background:var(--red);color:#fff;}
   .selo-breve{background:var(--paper);color:var(--ink-soft);top:auto;bottom:10px;left:auto;right:10px;font-size:10.5px;}
@@ -728,10 +729,13 @@ const PASTA_FOTOS = 'fotos/';
 // depois, na ordem em que surgem na planilha.
 // Itens marcados "Só no evento" na aba Cardápios especiais (Apps Script v14)
 // vão para uma seção própria, no topo do cardápio do evento.
+// A categoria "Exclusivos" (escolhida no app) vem logo depois, também no topo
+// e com os cartões em destaque.
 const CAT_EXCLUSIVOS = 'Só no evento';
-const ORDEM_CATEGORIAS = [CAT_EXCLUSIVOS, 'Pratos', 'Petiscos', 'Bebidas'];
+const CAT_DESTAQUE = 'Exclusivos';
+const ORDEM_CATEGORIAS = [CAT_EXCLUSIVOS, CAT_DESTAQUE, 'Pratos', 'Petiscos', 'Bebidas'];
 
-const EMOJI_CATEGORIA = { 'so no evento': '⭐', 'pratos': '🍜', 'petiscos': '🥟', 'bebidas': '🥤', 'sobremesas': '🍡' };
+const EMOJI_CATEGORIA = { 'so no evento': '⭐', 'exclusivos': '✨', 'pratos': '🍜', 'petiscos': '🥟', 'bebidas': '🥤', 'sobremesas': '🍡' };
 
 // Emoji usado na foto provisória, procurado pelo nome do prato.
 const EMOJI_PRATO = [
@@ -1052,8 +1056,9 @@ function render(dados){
           </div>
         </article>`;
     }).join('');
+    const destaque = normalizar(cat.nome) === normalizar(CAT_DESTAQUE) ? ' destaque' : '';
     return `
-      <section class="secao" id="cat-${slug(cat.nome)}" data-cat="${esc(cat.nome)}">
+      <section class="secao${destaque}" id="cat-${slug(cat.nome)}" data-cat="${esc(cat.nome)}">
         <h2 class="secao-titulo"><span class="emoji">${emoji}</span>${esc(cat.nome)}</h2>
         <div class="grade">${cartoes}</div>
       </section>`;
