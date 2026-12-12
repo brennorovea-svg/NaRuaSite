@@ -368,11 +368,13 @@
   .arte-evento .a-logo{width:190px;align-self:center;}
   .arte-evento .a-pers{width:96px;}
   @media (max-width:640px){
-    .local .topo.com-arte{display:flex;flex-direction:column;}
+    .local .topo.com-arte{display:flex;flex-direction:column;align-items:stretch;}
     .local .topo.com-arte .arte-evento{order:2;}
-    .arte-evento{margin-top:12px;padding:8px 12px 6px;}
-    .arte-evento .a-logo{width:min(46vw,170px);}
-    .arte-evento .a-pers{width:min(22vw,82px);}
+    /* faixa ocupa a largura do card (sem estourar) e a arte fica centralizada dentro dela */
+    .arte-evento{box-sizing:border-box;width:100%;max-width:100%;margin-top:12px;padding:8px 10px 6px;}
+    .arte-evento img{min-width:0;}
+    .arte-evento .a-logo{flex:0 1 auto;width:62%;max-width:190px;}
+    .arte-evento .a-pers{flex:0 1 auto;width:27%;max-width:92px;}
   }
   .especiais{margin-top:26px;}
   .especiais h3{font-family:'Titan One',cursive;font-weight:400;font-size:20px;margin:0 0 4px;color:var(--orange);}
