@@ -1469,10 +1469,11 @@ function renderFestas(ag){
   }
 }
 
-// Fogos de artifício ao abrir a página (só nas festas, a cada carregamento,
+// Fogos de artifício ao abrir a página (só nas festas, 1 vez por visita,
 // nunca com "reduzir movimento"). Canvas por cima de tudo, sem bloquear toques.
 function soltarFogos(){
   if (!emFestas() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if (sessionStorage.getItem('narua_fogos')) return; sessionStorage.setItem('narua_fogos', '1'); } catch (e) {}
   const cv = document.createElement('canvas'); cv.className = 'fogos'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
   const cx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
